@@ -7,7 +7,7 @@ Palette backend for libraries that use blendend.
 ```elixir
 def deps do
   [
-    {:blendend_palette, github: "blendend_palette"}
+    {:blendend_palette, github: "narslan/blendend_palette"}
   ]
 end
 ```
