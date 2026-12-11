@@ -5,7 +5,7 @@ defmodule BlendendPalette.MixProject do
     [
       app: :blendend_palette,
       version: "0.1.0",
-      elixir: "~> 1.20-rc",
+      elixir: "~> 1.20",
       start_permanent: Mix.env() == :prod,
       deps: deps()
     ]
@@ -15,15 +15,14 @@ defmodule BlendendPalette.MixProject do
   def application do
     [
       extra_applications: [:logger],
-      mod: {Blendend.Palette.Application, []}
+      mod: {BlendendPalette.Application, []}
     ]
   end
 
   # Run "mix help deps" to learn about dependencies.
   defp deps do
     [
-      {:blendend, "~> 0.3"},
-      {:jason, "~> 1.2"}
+      {:blendend, "~> 0.3.7"}
     ]
   end
 end
