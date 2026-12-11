@@ -30,6 +30,16 @@ defmodule BlendendPalette.Color do
   defp normalize_hue(h) when h < 0.0, do: h + 360.0
   defp normalize_hue(h), do: h
 
+  @doc """
+  Converts a list of hex strings into RGB triples `{r, g, b}`.
+  """
+  @spec from_hex_list_rgb([String.t()]) :: [
+          {non_neg_integer(), non_neg_integer(), non_neg_integer()}
+        ]
+  def from_hex_list_rgb(hex_list) when is_list(hex_list) do
+    Enum.map(hex_list, &hex_to_rgb/1)
+  end
+
   # defp hex_color?(<<"#", hex::binary-size(6)>>) do
   #   String.match?(hex, ~r/^[0-9A-Fa-f]{6}$/)
   # end

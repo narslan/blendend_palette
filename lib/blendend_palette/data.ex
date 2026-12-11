@@ -110,6 +110,17 @@ defmodule BlendendPalette.Data do
     end
   end
 
+  @doc """
+  Same as `random/1`, but raises on failure and returns the canvas.
+  """
+  @spec random!(String.t() | atom() | nil) :: Palette.t()
+  def random!(source \\ nil) do
+    case random(source) do
+      {:ok, palette} -> palette
+      {:error, reason} -> raise reason
+    end
+  end
+
   # --- Internals ---
 
   defp normalize(val) when is_atom(val), do: Atom.to_string(val)
