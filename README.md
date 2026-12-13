@@ -150,6 +150,11 @@ end
 
 ```
 
+## Credits
+
+- [Chromotome Palettes](https://github.com/kgolid/chromotome) is distributed under MIT License.
+- Some palettes are imported from (https://github.com/BlakeRMills/MetBrewer) and d3.js.
+
 ## License
 
 MIT
