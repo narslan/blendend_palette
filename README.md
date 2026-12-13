@@ -1,13 +1,13 @@
 # BlendendPalette
 
-Curated color palettes for Elixir applications and `blendend` 2D rendering canvases.
+Color palettes for [`blendend`](https://github.com/narslan/blendend) 2D canvases.
 
 `BlendendPalette` provides access to named color palettes grouped by family (`source`).
 ---
 
 ## Features
 
-- **Curated Multi-Source Collections:** Includes palettes merged from Chromotome, D3, R color packages, and artistic collections, organized cleanly by `source` and `name`.
+- **Curated Multi-Source Collections:** Includes palettes merged from Chromotome, D3, R color packages organized cleanly by `source` and `name`.
 
 ---
 
@@ -69,7 +69,7 @@ palette = BlendendPalette.fetch!("chromotome:miradors")
 {:ok, d3_palette} = BlendendPalette.random("d3")
 ```
 
-### Browsing Palette Sources & Building Selectors(<select/>) for Phoenix
+### Browsing Palette Sources 
 
 ```elixir
 # List all available sources

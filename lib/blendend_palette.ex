@@ -15,6 +15,7 @@ defmodule BlendendPalette do
         }
 
   alias BlendendPalette.Data
+  alias BlendendPalette.Color
 
   @doc "Lists all available palette sources (e.g., `[\"chromotome\", \"d3\"]`)."
   @spec sources() :: [String.t()]
@@ -63,8 +64,18 @@ defmodule BlendendPalette do
   @spec random(String.t() | atom() | nil) :: {:ok, t()} | {:error, :not_found}
   defdelegate random(source \\ nil), to: Data
 
+  @doc "Like random, banged version"
+  @spec random(String.t() | atom() | nil) :: t()
+  defdelegate random!(source \\ nil), to: Data
+
   defp format_error({:not_found, query}), do: "palette not found: #{inspect(query)}"
 
   defp format_error({:ambiguous, name, sources}),
     do: "palette #{inspect(name)} exists in multiple sources: #{Enum.join(sources, ", ")}"
+
+  @doc "Converts a list of hex strings into RGB triples `{r, g, b}`."
+  @spec from_hex_list_rgb([String.t()]) :: [
+          {non_neg_integer(), non_neg_integer(), non_neg_integer()}
+        ]
+  defdelegate from_hex_list_rgb(source), to: Color
 end
