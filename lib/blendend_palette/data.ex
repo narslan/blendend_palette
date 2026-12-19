@@ -111,13 +111,13 @@ defmodule BlendendPalette.Data do
   end
 
   @doc """
-  Same as `random/1`, but raises on failure and returns the canvas.
+  Same as `random/1`, but raises on failure and returns the palette.
   """
   @spec random!(String.t() | atom() | nil) :: Palette.t()
   def random!(source \\ nil) do
     case random(source) do
       {:ok, palette} -> palette
-      {:error, reason} -> raise reason
+      {:error, reason} -> raise ArgumentError, "palette not found: #{inspect(reason)}"
     end
   end
 
@@ -161,10 +161,21 @@ defmodule BlendendPalette.Data do
         source: Map.get(entry, "source") || default_source,
         colors: colors,
         stroke: Map.get(entry, "stroke"),
-        background: Map.get(entry, "background")
+        background: Map.get(entry, "background"),
+        tags: parse_tags(Map.get(entry, "tags"))
       }
     ]
   end
 
   defp parse_entry(_invalid, _default_source), do: []
+
+  defp parse_tags(tags) when is_list(tags) do
+    tags
+    |> Enum.filter(&is_binary/1)
+    |> Enum.map(&(&1 |> String.trim() |> String.downcase()))
+    |> Enum.reject(&(&1 == ""))
+    |> Enum.uniq()
+  end
+
+  defp parse_tags(_), do: []
 end

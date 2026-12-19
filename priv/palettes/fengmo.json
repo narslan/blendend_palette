@@ -1,0 +1,36 @@
+[
+  {
+    "name": "xuan_paper",
+    "source": "fengmo",
+    "colors": [
+      "#2d3748",
+      "#d72638",
+      "#ebdcd2",
+      "#d2b4aa",
+      "#ece2d8",
+      "#64748b"
+    ],
+    "stroke": "#2d3748",
+    "background": "#faf8f5",
+    "tags": [
+      "light"
+    ]
+  },
+  {
+    "name": "ink_stone",
+    "source": "fengmo",
+    "colors": [
+      "#f5f3ef",
+      "#ef4444",
+      "#3f3a35",
+      "#575049",
+      "#38332e",
+      "#a8a29e"
+    ],
+    "stroke": "#f5f3ef",
+    "background": "#262320",
+    "tags": [
+      "dark"
+    ]
+  }
+]
